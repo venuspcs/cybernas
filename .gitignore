@@ -1,0 +1,66 @@
+# Build output
+build/
+dist/
+out/
+target/
+*.flatpak
+*.AppImage
+*.iso
+*.exe
+*.msi
+*.deb
+*.rpm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Models and large data
+*.gguf
+models/
+
+# Logs, secrets and editor files
+*.log
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
