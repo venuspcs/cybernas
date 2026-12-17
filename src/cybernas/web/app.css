@@ -1,0 +1,67 @@
+:root{--bg:#06090b;--panel:#0b1115;--panel2:#0f171c;--line:#134039;--text:#d3efe9;--dim:#7ea39b;--accent:#00ffcc;--accent-dk:#00a98a;--warn:#ffb000;--bad:#ff5c5c;--sel:#00130f}
+body.high{--bg:#000;--panel:#000;--panel2:#0a0a0a;--line:#fff;--text:#fff;--dim:#e0e0e0;--accent:#0ff;--accent-dk:#0cc;--warn:#ffd400;--bad:#ff6b6b;--sel:#000}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.45 "Noto Sans","DejaVu Sans",system-ui,sans-serif}
+.hidden{display:none!important}.dim{color:var(--dim)}.small{font-size:13px}.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--accent)}.grow{flex:1}
+a{color:var(--accent)}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--accent-dk);border-radius:6px;padding:7px 13px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+button.primary{background:var(--accent-dk);color:#00130f;font-weight:bold}button.primary:hover{background:var(--accent);color:#00130f}
+button.danger{border-color:var(--bad)}button.danger:hover{color:var(--bad)}
+button.small{padding:3px 9px;font-size:13px}
+input,select,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:6px;font:inherit;width:100%}
+input:focus,select:focus{border-color:var(--accent);outline:none}
+input[type=checkbox]{width:auto}
+#app{display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+header b{font-size:18px;color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:2px;padding:6px 8px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+nav button{border-radius:6px 6px 0 0;border:1px solid var(--line);border-bottom:none;background:var(--panel);padding:7px 11px;font-size:14px}
+nav button[aria-selected=true]{background:var(--panel2);color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+main{flex:1;overflow:auto;padding:18px 22px 30px}
+footer{display:flex;align-items:center;gap:10px;padding:5px 12px;background:var(--panel);border-top:1px solid var(--line)}
+.donate{font-weight:bold;background:#ffb000;color:#111;border:none;border-radius:6px;padding:4px 12px}.donate:hover{background:#ffc840;color:#111}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;color:var(--accent);margin:22px 0 8px}
+.intro{color:var(--dim);max-width:900px;margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
+.card>h3{margin:0 0 8px;color:var(--accent);font-size:15px}
+table{border-collapse:collapse;width:100%}th{background:var(--panel2);color:var(--accent);text-align:left;font-weight:normal}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}td .small{margin:2px 3px 2px 0}
+.kv td:first-child{color:var(--dim);width:240px}
+.bar{margin:8px 0}.bar .track{height:14px;background:var(--panel2);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent-dk)}.bar .fill.hi{background:var(--warn)}.bar .fill.crit{background:var(--bad)}
+.bar .lbl{display:flex;justify-content:space-between;font-size:13px}
+.note{border-left:4px solid var(--accent-dk);background:var(--panel2);padding:9px 12px;border-radius:5px;margin:10px 0}
+.note.warn{border-color:var(--warn)}.note.bad{border-color:var(--bad)}
+pre{background:#020405;border:1px solid var(--line);border-radius:6px;padding:10px;max-height:420px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:12.5px/1.4 "DejaVu Sans Mono",monospace;margin:0}
+.actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.act h4{margin:0 0 4px;font-size:15px}.act p{margin:0 0 8px;color:var(--dim);font-size:13px}
+.act label{display:block;font-size:13px;color:var(--dim);margin:6px 0}
+.act label.chk{display:flex;gap:8px;align-items:center}
+.miss{border:1px solid var(--warn);border-radius:8px;padding:10px 14px;margin:12px 0;background:#140f02}
+.miss h3{margin:0 0 6px;color:var(--warn);font-size:15px}.miss li{margin:6px 0}
+#login{display:flex;align-items:center;justify-content:center;height:100vh}
+.loginbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 34px;width:min(380px,92vw);text-align:center}
+.loginbox label{display:block;text-align:left;margin:10px 0;color:var(--dim)}.loginbox button{width:100%;margin-top:8px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:9}
+.mbox{background:var(--panel);border:1px solid var(--accent-dk);border-radius:10px;padding:16px 20px;width:min(860px,94vw);max-height:88vh;overflow:auto}
+.mbox h2{margin-top:0}.mbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.about{max-width:860px;margin:0 auto;text-align:center}
+.donatebox{border:4px solid #ffb000;border-radius:10px;padding:14px;margin:16px 0}
+.donatebox h2{color:var(--text);font-size:22px;margin:0 0 6px}
+.bigdonate{font-size:19px;font-weight:bold;background:#ffb000;color:#111;border:none;border-radius:8px;padding:12px;width:100%}
+.bigdonate:hover{background:#ffc840;color:#111}
+.files .crumbs button{margin-right:4px}.files td.n{cursor:pointer;color:var(--text)}.files td.n:hover{color:var(--accent)}
+.player{margin:10px 0}.player video,.player img{max-width:100%;max-height:60vh;border:1px solid var(--line);border-radius:6px}.player audio{width:100%}
+.tw{overflow-x:auto}
+#menu{display:none}
+@media (max-width:760px){#menu{display:inline-block}nav{display:none}nav.open{display:flex;flex-direction:column}nav button{border-radius:4px;border:1px solid var(--line)}main{padding:12px}.kv td:first-child{width:auto}}
+
+.install{border:2px solid var(--accent-dk);border-radius:10px;padding:14px 16px;margin:14px 0;background:var(--panel)}
+.install.big{border-color:#ffb000}
+.install h3{margin:0 0 6px;color:var(--accent);font-size:17px}.install.big h3{color:#ffb000;font-size:19px}
+.install .opts{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0 10px}.install label.chk{display:flex;gap:8px;align-items:center}
+button.biginstall{font-size:15px;font-weight:bold;background:var(--accent-dk);color:#00130f;padding:10px 18px}
+button.biginstall:hover{background:var(--accent);color:#00130f}
+.install details{margin-top:10px}.install summary{cursor:pointer;color:var(--dim)}

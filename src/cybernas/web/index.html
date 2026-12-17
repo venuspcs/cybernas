@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberNAS</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/app.css"></head>
+<body>
+<div id="login" class="hidden"><div class="loginbox"><img src="/icon.svg" alt="" width="96" height="96"><h1>CyberNAS</h1>
+<p class="dim">Sign in to manage this NAS.</p>
+<form id="loginform"><label>User<input id="lu" value="admin" autocomplete="username"></label>
+<label>Password<input id="lp" type="password" autocomplete="current-password" autofocus></label>
+<button type="submit" class="primary">Sign in</button><div id="lerr" class="bad"></div></form>
+<p class="dim small">Your first password is in <b>admin-password.txt</b> in the CyberNAS data folder on the NAS.</p></div></div>
+<div id="app" class="hidden">
+<header><img src="/icon.svg" alt="" width="28" height="28"><b>CyberNAS</b><span id="ver" class="dim"></span>
+<span class="grow"></span><button id="menu" class="small" aria-label="Pages">&#9776; Pages</button><button id="logout" class="small">Sign out</button></header>
+<nav id="tabs" role="tablist"></nav>
+<main id="main" tabindex="-1"></main>
+<footer><span id="status" class="dim">Ready</span><span class="grow"></span><button id="donate" class="donate">&#10084; Donate</button></footer>
+</div>
+<div id="modal" class="hidden"><div class="mbox"><h2 id="mtitle"></h2><div id="mbody"></div><div class="mbtns"><button id="mclose">Close</button></div></div></div>
+<script src="/app.js"></script></body></html>
