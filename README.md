@@ -8,6 +8,12 @@ It brings the best ideas of TrueNAS and HexOS to the computer you already own, a
 
 **[Download CyberNAS 1.0.0](https://github.com/venuspcs/cybernas/releases/tag/v1.0.0)**
 
+## Watch: Cyberdeck OS 2 - Your Private Digital Fortress
+
+[![Watch Cyberdeck OS 2: Your Private Digital Fortress on YouTube](https://img.youtube.com/vi/j5BixHKhTME/hqdefault.jpg)](https://youtu.be/j5BixHKhTME)
+
+**[Watch the full Cyberdeck OS 2 walkthrough on YouTube](https://youtu.be/j5BixHKhTME)**: see CyberNAS 1.0.0, the home NAS and media server, in action starting at [06:53](https://youtu.be/j5BixHKhTME?t=413), alongside AIME (the offline AI super-agent) and CyberShield.
+
 ## What it does
 
 | Feature | In plain English |
