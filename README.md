@@ -1,5 +1,7 @@
 # CyberNAS
 
+> **[💖 Help me keep this free - Sponsor Now →](https://github.com/sponsors/venuspcs)**
+
 **Turn any Linux computer into your own home NAS. Free, private, and it works with no internet.**
 
 CyberNAS gives you one simple place to watch your drives, build storage pools, take snapshots, share folders, stream your media, run apps and virtual machines, and back everything up. Use it from its own desktop window, or from any browser, phone or tablet on your home network.
