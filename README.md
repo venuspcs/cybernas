@@ -8,7 +8,7 @@ CyberNAS gives you one simple place to watch your drives, build storage pools, t
 
 It brings the best ideas of TrueNAS and HexOS to the computer you already own, at no cost, in the same simple design as [AIME](https://github.com/venuspcs/aime), the offline AI super-agent.
 
-**[Download CyberNAS 1.0.0](https://github.com/venuspcs/cybernas/releases/tag/v1.0.0)**
+**[Download CyberNAS 1.1.0](https://github.com/venuspcs/cybernas/releases/tag/v1.1.0)**
 
 ## Watch: Cyberdeck OS 2 - Your Private Digital Fortress
 
@@ -37,17 +37,17 @@ CyberNAS opens to its About page, with a Donate section and an always-visible Do
 
 | Your computer | Download |
 |---|---|
-| Intel or AMD PC or laptop (x86_64) | [CyberNAS-1.0.0-linux-x86_64.tar.gz](https://github.com/venuspcs/cybernas/releases/download/v1.0.0/CyberNAS-1.0.0-linux-x86_64.tar.gz) |
-| ARM64 computer (aarch64) | [CyberNAS-1.0.0-linux-arm64.tar.gz](https://github.com/venuspcs/cybernas/releases/download/v1.0.0/CyberNAS-1.0.0-linux-arm64.tar.gz) |
-| Raspberry Pi 5 (64-bit Raspberry Pi OS or Debian) | [CyberNAS-1.0.0-raspberry-pi-5.tar.gz](https://github.com/venuspcs/cybernas/releases/download/v1.0.0/CyberNAS-1.0.0-raspberry-pi-5.tar.gz) |
+| Intel or AMD PC or laptop (x86_64) | [CyberNAS-1.1.0-linux-x86_64.tar.gz](https://github.com/venuspcs/cybernas/releases/download/v1.1.0/CyberNAS-1.1.0-linux-x86_64.tar.gz) |
+| ARM64 computer (aarch64) | [CyberNAS-1.1.0-linux-arm64.tar.gz](https://github.com/venuspcs/cybernas/releases/download/v1.1.0/CyberNAS-1.1.0-linux-arm64.tar.gz) |
+| Raspberry Pi 5 (64-bit Raspberry Pi OS or Debian) | [CyberNAS-1.1.0-raspberry-pi-5.tar.gz](https://github.com/venuspcs/cybernas/releases/download/v1.1.0/CyberNAS-1.1.0-raspberry-pi-5.tar.gz) |
 
-Not sure which one? Run `uname -m`. `x86_64` means the first one; `aarch64` means ARM64 (or the Raspberry Pi 5 package on a Pi 5). Check your download with [SHA256SUMS.txt](https://github.com/venuspcs/cybernas/releases/download/v1.0.0/SHA256SUMS.txt): `sha256sum -c SHA256SUMS.txt --ignore-missing`.
+Not sure which one? Run `uname -m`. `x86_64` means the first one; `aarch64` means ARM64 (or the Raspberry Pi 5 package on a Pi 5). Check your download with [SHA256SUMS.txt](https://github.com/venuspcs/cybernas/releases/download/v1.1.0/SHA256SUMS.txt): `sha256sum -c SHA256SUMS.txt --ignore-missing`.
 
 ## Install
 
 ```sh
-tar xzf CyberNAS-1.0.0-*.tar.gz
-cd CyberNAS-1.0.0-*/
+tar xzf CyberNAS-1.1.0-*.tar.gz
+cd CyberNAS-1.1.0-*/
 ./install.sh
 ```
 
@@ -76,3 +76,9 @@ By [Richard Colbert](https://x.com/VeteranPrepper), a disabled Navy veteran, at 
 ## License
 
 GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
+
+## Screenshots (Design Playbook v1.1.0)
+
+| Light Mode | Dark Mode |
+| --- | --- |
+| ![CyberNAS Light Mode](docs/screenshots/design-playbook-gate/main-light-1280.png) | ![CyberNAS Dark Mode](docs/screenshots/design-playbook-gate/main-dark-1280.png) |
