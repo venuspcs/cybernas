@@ -36,6 +36,30 @@ $('#loginform').addEventListener('submit', async ev => {
 });
 $('#logout').addEventListener('click', async () => { try { await api('/api/logout', { method: 'POST' }); } catch (e) {} showLogin(); });
 $('#donate').addEventListener('click', () => go('about'));
+function currentTheme() {
+  const attr = document.documentElement.getAttribute('data-theme');
+  if (attr === 'light' || attr === 'dark') return attr;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+function applyTheme(mode) {
+  document.documentElement.setAttribute('data-theme', mode);
+  try { localStorage.setItem('cybernas-theme', mode); } catch (e) {}
+  const lbl = mode === 'light' ? 'Dark Mode' : 'Light Mode';
+  for (const btn of document.querySelectorAll('.theme-toggle')) {
+    btn.textContent = lbl;
+    btn.setAttribute('aria-label', 'Switch to ' + lbl);
+    btn.title = 'Switch to ' + lbl;
+  }
+}
+(function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem('cybernas-theme'); } catch (e) {}
+  applyTheme(saved === 'light' || saved === 'dark' ? saved : currentTheme());
+  for (const btn of document.querySelectorAll('.theme-toggle')) {
+    btn.addEventListener('click', () => applyTheme(currentTheme() === 'light' ? 'dark' : 'light'));
+  }
+})();
+
 $('#menu').addEventListener('click', () => $('#tabs').classList.toggle('open'));
 $('#mclose').addEventListener('click', closeModal);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
@@ -161,12 +185,54 @@ function section(s, page) {
   return c;
 }
 
+function isPathField(f) {
+  if (f.type === 'password' || f.type === 'number' || f.type === 'select' || f.type === 'multiselect' || f.type === 'checkbox') return false;
+  const hay = [f.name, f.label, f.placeholder].filter(Boolean).join(' ');
+  return /\b(path|dir|directory|folder|mount|target|dest|destination|source|root|location)\b|^\//i.test(hay);
+}
+async function openPathBrowser(inp, title) {
+  const wrap = el('div', {});
+  const render = async (rel) => {
+    wrap.textContent = '';
+    wrap.append(el('p', { class: 'dim' }, 'Loading folders...'));
+    try {
+      const d = await api('/api/files?path=' + encodeURIComponent(rel || ''));
+      wrap.textContent = '';
+      const curPath = d.abs_path || ('/' + (d.path || ''));
+      const bar = el('div', { class: 'path-row', style: 'margin-bottom:10px' },
+        el('span', { class: 'dim small', style: 'flex:1;word-break:break-all' }, 'Current: ' + curPath),
+        el('button', { type: 'button', class: 'primary small', onclick: () => { inp.value = curPath; closeModal(); inp.focus(); } }, 'Use this folder'));
+      wrap.append(bar);
+      const list = el('div', { class: 'tw' });
+      const rows = [];
+      if (d.path) {
+        const up = d.path.split('/').slice(0, -1).join('/');
+        rows.push(el('tr', {}, el('td', { class: 'n', tabindex: 0, onclick: () => render(up) }, '\u2B06 .. (Up one folder)')));
+      }
+      for (const it of (d.items || []).filter(x => x.dir)) {
+        const next = d.path ? d.path + '/' + it.name : it.name;
+        rows.push(el('tr', {}, el('td', { class: 'n', tabindex: 0, onclick: () => render(next) }, '\uD83D\uDCC1 ' + it.name)));
+      }
+      list.append(rows.length ? el('table', {}, el('tbody', {}, rows)) : el('p', { class: 'dim' }, 'No subfolders here. Click "Use this folder" to select it.'));
+      wrap.append(list);
+    } catch (e) {
+      wrap.textContent = '';
+      wrap.append(el('div', { class: 'note bad' }, 'Could not browse folders: ' + e.message));
+    }
+  };
+  openModal('Browse: ' + (title || 'Choose folder'), wrap);
+  render('');
+}
 function fieldEl(f) {
   let inp;
   if (f.type === 'select') inp = el('select', { name: f.name }, f.options.map(o => el('option', { value: o, selected: String(o) === String(f.default) }, o)));
   else if (f.type === 'multiselect') inp = el('select', { name: f.name, multiple: true, size: Math.min(5, Math.max(2, f.options.length)) }, f.options.map(o => el('option', { value: o }, o)));
   else if (f.type === 'checkbox') return el('label', { class: 'chk' }, el('input', { type: 'checkbox', name: f.name, checked: !!f.default }), f.label);
   else inp = el('input', { name: f.name, type: f.type === 'number' ? 'number' : f.type === 'password' ? 'password' : 'text', value: f.default ?? '', placeholder: f.placeholder || '', autocomplete: f.type === 'password' ? 'new-password' : 'off' });
+  if (isPathField(f)) {
+    const browseBtn = el('button', { type: 'button', class: 'small', onclick: () => openPathBrowser(inp, f.label) }, 'Browse\u2026');
+    return el('label', {}, f.label, el('div', { class: 'path-row' }, inp, browseBtn));
+  }
   return el('label', {}, f.label, inp);
 }
 function formValues(form) {
@@ -258,13 +324,12 @@ async function poll(id, out) {
 
 // ---------------- about ----------------
 function about(m, p) {
-  const box = el('div', { class: 'donatebox' }, el('h2', {}, '\u2764 Keep CyberNAS free: please donate \u2764'),
+  const box = el('div', { class: 'donatebox' }, el('h2', {}, '\u2764 Help me keep this free \u2014 Sponsor Now'),
     el('p', {}, 'CyberNAS is free and open source, built by one disabled Navy veteran with no company behind it. Every test, bug fix and new feature costs real money in AI tools and test hardware. If it keeps your files safe, please chip in. Even $3 keeps the next version coming.'));
   m.append(el('div', { class: 'about' }, el('img', { src: '/icon.svg', width: 128, height: 128, alt: 'CyberNAS logo' }), el('h1', {}, 'CyberNAS'), el('p', { class: 'dim' }, 'Version ' + p.version),
-    box, el('a', { href: /^https:\/\/github\.com\/sponsors\/[A-Za-z0-9-]+$/.test(p.donate) ? p.donate : 'https://github.com/sponsors/venuspcs', target: '_blank', rel: 'noopener noreferrer' }, el('button', { class: 'bigdonate' }, '\u2764  Donate on GitHub Sponsors')),
+    box, el('a', { href: /^https:\/\/github\.com\/sponsors\/[A-Za-z0-9-]+$/.test(p.donate) ? p.donate : 'https://github.com/sponsors/venuspcs', target: '_blank', rel: 'noopener noreferrer' }, el('button', { class: 'bigdonate' }, '\u2764  Help me keep this free - Sponsor Now')),
     el('p', {}, p.intro), el('p', { class: 'dim' }, 'License: GPL-3.0-or-later'),
     ...(p.sections || []).map(s => section(s, 'about'))));
-  let n = 0; const t = setInterval(() => { n++; box.style.borderColor = n % 2 ? '#ff3b3b' : '#ffb000'; if (n >= 28 || current !== 'about') { clearInterval(t); box.style.borderColor = '#ffb000'; } }, 700);
 }
 
 // ---------------- files & streaming ----------------
